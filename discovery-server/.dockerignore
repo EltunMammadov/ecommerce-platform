@@ -1,0 +1,10 @@
+build/
+.gradle/
+.idea/
+*.iml
+out/
+bin/
+.vscode/
+Dockerfile
+.dockerignore
+.git
