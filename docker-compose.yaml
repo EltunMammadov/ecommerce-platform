@@ -18,6 +18,29 @@ services:
     networks:
       - ecommerce-network
 
+  # ==================== CONFIG SERVER ====================
+  config-server:
+    build:
+      context: ./config-server
+    container_name: config-server
+    depends_on:
+      discovery-server:
+        condition: service_healthy
+    environment:
+      CONFIG_USER: ${CONFIG_USER}
+      CONFIG_PASSWORD: ${CONFIG_PASSWORD}
+      EUREKA_SERVER_URL: http://discovery-server:8761/eureka/
+    ports:
+      - "8888:8888"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8888/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - ecommerce-network
+
 networks:
   ecommerce-network:
     driver: bridge
